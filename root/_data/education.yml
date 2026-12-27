@@ -1,8 +1,8 @@
 - school: Washington University in St. Louis
   location: St. Louis, MO
   degree: Bachelor of Science in Computer Science
-  gpa: 3.79 GPA
-  duration: Expected May 2026
+  gpa: 3.78 GPA
+  duration: May 2026
   logo: /assets/img/companies/WashU.png
   minors:
     - Human-Computer Interaction
@@ -12,7 +12,7 @@
     - Parallel & Concurrent Programming
     - Analysis of Algorithms
     - Programming Systems & Languages
-    - Human-Centered Design
+    - Quantum Computing
     - Computer Security
   activities:
     - Undergraduate Student Advisory Board for the Center for Career Engagement

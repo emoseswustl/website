@@ -1,41 +1,41 @@
-<div class="feature_rect">
-    <div class="{{ include.type }}_header">
+<article class="card {{ include.type }}_card{% if include.item.current %} is_current{% endif %}">
+    <div class="card_head">
         {% if include.item.logo %}
-        <div class="{{ include.type }}_logo">
-            <img src="{{ include.item.logo }}" alt="{{ include.item[include.title_key] }}">
-        </div>
+        <img class="card_logo" src="{{ include.item.logo }}" alt="">
         {% elsif include.item.icon %}
-        <div class="{{ include.type }}_logo {{ include.type }}_icon">
-            <i class="{{ include.item.icon }}"></i>
-        </div>
+        <span class="card_logo card_icon"><i class="{{ include.item.icon }}"></i></span>
         {% endif %}
-        <div class="{{ include.type }}_info">
+        <div class="card_info">
             <h3>{{ include.item[include.title_key] }}</h3>
             {% if include.type == 'edu' %}
-            <h4>{{ include.item.degree }} | {{ include.item.gpa }}</h4>
+            <p class="card_sub">{{ include.item.degree }} · {{ include.item.gpa }}</p>
             {% else %}
-            <h4>{{ include.item[include.subtitle_key] }}</h4>
+            <p class="card_sub">{{ include.item[include.subtitle_key] }}</p>
             {% endif %}
         </div>
-        <span class="duration_badge">{{ include.item.duration }}</span>
+        <p class="card_meta">
+            {% if include.item.current %}<span class="badge">Current</span>{% endif %}
+            <span>{{ include.item.duration }}</span>
+            {% if include.item.location %}<span class="card_loc">{{ include.item.location }}</span>{% endif %}
+        </p>
     </div>
     {% if include.item.description %}
     <ul>
         {% for desc in include.item.description %}
-            <li>{{ desc }}</li>
+        <li>{{ desc }}</li>
         {% endfor %}
     </ul>
     {% endif %}
     {% if include.item.minors %}
-    <p><strong>Minoring In:</strong> {{ include.item.minors | join: ", " }}</p>
+    <p><strong>Minors:</strong> {{ include.item.minors | join: ", " }}</p>
     {% endif %}
     {% if include.item.coursework %}
-    <p><strong>Selected Coursework:</strong> {{ include.item.coursework | join: ", " }}</p>
-    {% endif %}
-    {% if include.item.activities %}
-    <p><strong>Activities:</strong> {{ include.item.activities | join: ", " }}</p>
+    <p><strong>Selected coursework:</strong> {{ include.item.coursework | join: ", " }}</p>
     {% endif %}
     {% if include.item.honors %}
     <p><strong>Honors:</strong> {{ include.item.honors | join: ", " }}</p>
     {% endif %}
-</div>
+    {% if include.item.activities %}
+    <p><strong>Activities:</strong> {{ include.item.activities | join: ", " }}</p>
+    {% endif %}
+</article>

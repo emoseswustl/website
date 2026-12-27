@@ -1,31 +1,18 @@
-<div class="feature_rect">
-    <div class="project_top_row">
-        {% if project.image %}
-        <div class="project_thumbnail">
-            <img src="{{ project.image }}" alt="{{ project.name }}">
-        </div>
-        {% elsif project.icon %}
-        <div class="project_thumbnail project_icon">
-            <i class="{{ project.icon }}"></i>
-        </div>
-        {% endif %}
-        <div class="project_header">
-            <h2>{{ project.name }}</h2>
-            <p><b class="semi">{{ project.skills }}</b></p>
-        </div>
-    </div>
-    <div class="project_description">
+<article class="card project_card">
+    {% if project.image %}
+    <div class="project_thumb"><img src="{{ project.image }}" alt=""></div>
+    {% elsif project.icon %}
+    <div class="project_thumb project_icon {{ project.category }}"><i class="{{ project.icon }}"></i></div>
+    {% endif %}
+    <div class="project_body">
+        <p class="project_kind">{% if project.category == 'design' %}Design{% else %}Development{% endif %} · {{ project.date | date: "%b %Y" }}</p>
+        <h3>{{ project.name }}</h3>
         <p>{{ project.description }}</p>
+        <p class="tags">{{ project.skills }}</p>
+        <div class="project_links">
+            {% if project.link %}<a class="btn btn_small" href="{{ project.link }}"><i class="fa-solid fa-link"></i>Demo</a>{% endif %}
+            {% if project.figma %}<a class="btn btn_small" href="{{ project.figma }}"><i class="fa-brands fa-figma"></i>Figma</a>{% endif %}
+            {% if project.github %}<a class="btn btn_small" href="{{ project.github }}"><i class="fa-brands fa-github"></i>Code</a>{% endif %}
+        </div>
     </div>
-    <div class="project_info">
-        {% if project.link %}
-            <a href="{{ project.link }}"><button class="link"><i class="fa-solid fa-link"></i>Demo</button></a>
-        {% endif %}
-        {% if project.figma %}
-            <a href="{{ project.figma }}"><button class="figma"><i class="fa-brands fa-figma"></i>Figma</button></a>
-        {% endif %}
-        {% if project.github %}
-            <a href="{{ project.github }}"><button class="github"><i class="fa-brands fa-github"></i>Code</button></a>
-        {% endif %}
-    </div>
-</div>
+</article>

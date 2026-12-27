@@ -2,19 +2,26 @@
 layout: default
 title: Projects
 ---
-<div class="description">
-    <h2>My projects, starting with the most recent ones:</h2>
-</div>
-<div class="filter_buttons">
-    <button class="filter_btn active" data-filter="all">All</button>
-    <button class="filter_btn" data-filter="development">Development</button>
-    <button class="filter_btn" data-filter="design">Design</button>
-</div>
-<div class="project_row">
-    {% assign projects_by_date = site.data.projects | sort: "date" | reverse %}
-    {% for project in projects_by_date %}
+
+<section class="band page_head">
+    <div class="wrap">
+        <h1>Projects</h1>
+        <p class="lead">Software I've built and interfaces I've designed, newest first.</p>
+        <div class="filters" role="group" aria-label="Filter projects">
+            <button class="filter_btn" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter_btn" data-filter="development" aria-pressed="false">Development</button>
+            <button class="filter_btn" data-filter="design" aria-pressed="false">Design</button>
+        </div>
+    </div>
+</section>
+
+<section class="band">
+    <div class="wrap project_grid">
+        {% assign projects_by_date = site.data.projects | sort: "date" | reverse %}
+        {% for project in projects_by_date %}
         <div class="project_item" data-category="{{ project.category }}">
             {% include project_content.html %}
         </div>
-    {% endfor %}
-</div>
+        {% endfor %}
+    </div>
+</section>

@@ -1,0 +1,18 @@
+- key: languages
+  name: Languages
+  icon: fa-solid fa-code
+- key: frameworks
+  name: Frameworks
+  icon: fa-solid fa-layer-group
+- key: developer_tools
+  name: Tools & platforms
+  icon: fa-solid fa-toolbox
+- key: data
+  name: Data & libraries
+  icon: fa-solid fa-database
+- key: techniques
+  name: Design techniques
+  icon: fa-solid fa-pen-ruler
+- key: applications
+  name: Design applications
+  icon: fa-brands fa-figma

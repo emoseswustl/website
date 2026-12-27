@@ -1,3 +1,21 @@
+- company: ICF
+  role: Associate Software Engineer
+  location: Chicago, IL
+  duration: Jul 2026 - Present
+  icon: fa-solid fa-building
+  current: true
+  description:
+    - Develop full-stack features for FEMADex, an application that consolidates disaster-relevant data ingest, storage, and reporting on one platform while replacing less-flexible legacy systems.
+    - Build new features and fix bugs with Django and Vue, integrated with Databricks and OpenMetadata, backed by Pytest and Vitest tests that check client-expected behavior.
+    - Primary developer on the capability for sharing data externally with governmental partners.
+    - Present the team's features to the product owner, program manager, and other stakeholders in sprint demos and monthly integrated project team meetings.
+- company: Washington University in St. Louis
+  role: Head Teaching Assistant, Intro to Computer Science
+  location: St. Louis, MO
+  duration: Dec 2025 - May 2026
+  logo: /assets/img/companies/WashU.png
+  description:
+    - Led hiring, onboarding, and performance evaluation for 25–50 TAs per semester, designing standardized workflows and reusable training materials to scale a large, multi-section course.
 - company: Maritz
   role: Product Engineering Intern
   location: Fenton, MO
@@ -19,7 +37,7 @@
 - company: WashU McKelvey School of Engineering
   role: Section Lead Teaching Assistant for CSE 131
   location: St. Louis, MO
-  duration: Jan 2024 - present
+  duration: Jan 2024 - Dec 2025
   logo: /assets/img/companies/WashU.png
   description:
     - Promoted to role by head TAs after positive feedback from students in studios. Managed 15-20 TAs during studio and office hours sections by taking attendance and helping solve bugs impeding student progress.

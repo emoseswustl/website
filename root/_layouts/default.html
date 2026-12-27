@@ -4,15 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ethan Moses: {{ page.title }}</title>
+    <meta name="description" content="Ethan Moses is a software engineer at ICF who builds full-stack data tools with a focus on usability and human-computer interaction.">
     <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="/assets/css/styles.css">
     <script src="https://kit.fontawesome.com/a8c41c703f.js" crossorigin="anonymous"></script>
-    <script src="/assets/js/main.js"></script>
+    <script src="/assets/js/main.js" defer></script>
 </head>
 <body>
+    <a class="skip" href="#main">Skip to content</a>
     {% include navbar.html %}
-    <main>
+    <main id="main">
         {{ content }}
     </main>
+    {% include footer.html %}
 </body>
 </html>

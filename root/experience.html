@@ -3,24 +3,36 @@ layout: default
 title: Experience
 ---
 
-<div class="description">
-    <h2>Education</h2>
-</div>
-{% for edu in site.data.education %}
-    {% include card_content.html type="edu" item=edu title_key="school" subtitle_key="degree" %}
-    <br>
-{% endfor %}
+<section class="band page_head">
+    <div class="wrap">
+        <h1>Experience</h1>
+        <p class="lead">Software engineering at ICF, internships at Maritz and BJC Health System, and four years of teaching at WashU.</p>
+    </div>
+</section>
 
-<div class="description">
-    <h2>Technical Skills</h2>
-</div>
-{% include skills_content.html %}
-<br>
+<section class="band">
+    <div class="wrap">
+        <h2>Work</h2>
+        <ol class="timeline">
+            {% for experience in site.data.jobs %}
+            <li>{% include card_content.html type="exp" item=experience title_key="company" subtitle_key="role" %}</li>
+            {% endfor %}
+        </ol>
+    </div>
+</section>
 
-<div class="description">
-    <h2>Experience</h2>
-</div>
-{% for experience in site.data.jobs %}
-    {% include card_content.html type="exp" item=experience title_key="company" subtitle_key="role" %}
-    <br>
-{% endfor %}
+<section class="band band_tint">
+    <div class="wrap">
+        <h2>Skills</h2>
+        {% include skills_content.html %}
+    </div>
+</section>
+
+<section class="band">
+    <div class="wrap">
+        <h2>Education</h2>
+        {% for edu in site.data.education %}
+            {% include card_content.html type="edu" item=edu title_key="school" subtitle_key="degree" %}
+        {% endfor %}
+    </div>
+</section>

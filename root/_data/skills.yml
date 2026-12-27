@@ -1,44 +1,43 @@
 languages:
   - Java
   - Python
-  - C
   - C++
   - JavaScript
-  - PHP
   - TypeScript
-  - AVR Assembly
+  - SQL
   - HTML
   - CSS
 
-developer_tools:
-  - AWS
-  - GCP (Google Cloud)
-  - Git
-  - SSH
-  - FTP
-  - LaTeX
-  - Eclipse
-  - Jira
-  - Maven
-  - CLion
-
-technologies:
+frameworks:
+  - Django
+  - Vue
   - Spring Data
   - Angular
-  - Django
+  - Node.js
+
+developer_tools:
+  - Git
+  - GCP (Google Cloud)
+  - Docker
+  - Kubernetes
+  - Maven
+  - Jira
+
+data:
+  - Databricks
+  - MySQL
   - NumPy
   - pandas
-  - Node.js
-  - MySQL
+  - Matplotlib
 
 techniques:
   - Human-Centered Design
-  - Iterative
+  - Iterative Design
   - Wireframing
   - Interaction Design
+  - User Testing
 
 applications:
   - Figma Visual Design
   - Figma Prototyping
-  - HTML/CSS Pixel Perfect Replications
-  - User Testing
+  - HTML/CSS Pixel-Perfect Replications

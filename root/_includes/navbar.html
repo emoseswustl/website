@@ -1,25 +1,19 @@
-<div class="navbar">
-    <div class="header">
-        <a href="/" class="logo">
-            <img class="pfp" src="/assets/img/profile.jpg" alt="profile picture">
+<header class="nav">
+    <div class="nav_inner">
+        <a href="/" class="brand">
+            <img class="pfp" src="/assets/img/profile.jpg" alt="">
             <span>Ethan Moses</span>
         </a>
-        <div class="menubutton">
-            <button id="menu"><i class="fa-solid fa-bars"></i></button>
-        </div>
+        <button id="menu" class="menu_btn" aria-expanded="false" aria-controls="nav_links" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+        <nav id="nav_links" class="nav_links" aria-label="Main">
+            {% for nav in site.data.navbar_pages %}
+            <a href="{{ nav.link }}" {% if page.url == nav.link %}aria-current="page"{% endif %}>{{ nav.name }}</a>
+            {% endfor %}
+            <span class="nav_social">
+                <a href="https://www.linkedin.com/in/ethanmoses04/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://github.com/emoseswustl" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="mailto:e.g.moses@wustl.edu" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+            </span>
+        </nav>
     </div>
-    <div class="links">
-        {% for nav in site.data.navbar_pages %}
-        <a href="{{ nav.link }}">
-            <button {% if page.url == nav.link %}id="current"{% endif %}>
-                {{ nav.name }}
-            </button>
-        </a>
-        {% endfor %}
-    </div>
-    <div class="sm_buttons">
-        <a href="https://www.linkedin.com/in/ethanmoses04/"><button><i class="fa-brands fa-linkedin"></i></button></a>
-        <a href="https://github.com/emoseswustl"><button><i class="fa-brands fa-github"></i></button></a>
-        <a href="mailto:e.g.moses@wustl.edu"><button><i class="fa-regular fa-envelope"></i></button></a>
-    </div>
-</div>
+</header>

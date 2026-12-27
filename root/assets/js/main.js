@@ -1,35 +1,28 @@
-window.onload = function() {
-    const menu_button = document.getElementById('menu');
-    const navbar = document.getElementsByClassName('navbar')[0];
+document.addEventListener('DOMContentLoaded', function () {
+    const menu = document.getElementById('menu');
+    const nav = document.querySelector('.nav');
 
-    if (menu_button) {
-        menu_button.addEventListener("click", function() {
-            menu_button.getElementsByTagName('i')[0].classList.toggle('fa-bars');
-            menu_button.getElementsByTagName('i')[0].classList.toggle('fa-x');
-            navbar.classList.toggle('show_all');
+    if (menu) {
+        menu.addEventListener('click', function () {
+            const open = nav.classList.toggle('open');
+            menu.setAttribute('aria-expanded', open);
+            const icon = menu.querySelector('i');
+            icon.classList.toggle('fa-bars', !open);
+            icon.classList.toggle('fa-xmark', open);
         });
     }
 
-    // Project filter functionality
-    const filterBtns = document.querySelectorAll('.filter_btn');
-    const projectItems = document.querySelectorAll('.project_item');
+    // Project filters
+    const buttons = document.querySelectorAll('.filter_btn');
+    const items = document.querySelectorAll('.project_item');
 
-    filterBtns.forEach(btn => {
-        btn.addEventListener('click', function() {
-            const filter = this.getAttribute('data-filter');
-            
-            // Update active button
-            filterBtns.forEach(b => b.classList.remove('active'));
-            this.classList.add('active');
-            
-            // Filter projects
-            projectItems.forEach(item => {
-                if (filter === 'all' || item.getAttribute('data-category') === filter) {
-                    item.style.display = 'flex';
-                } else {
-                    item.style.display = 'none';
-                }
+    buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const filter = btn.dataset.filter;
+            buttons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn); });
+            items.forEach(function (item) {
+                item.hidden = !(filter === 'all' || item.dataset.category === filter);
             });
         });
     });
-};
+});
