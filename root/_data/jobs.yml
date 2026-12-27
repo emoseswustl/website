@@ -2,7 +2,7 @@
   role: Associate Software Engineer
   location: Chicago, IL
   duration: Jul 2026 - Present
-  icon: fa-solid fa-building
+  logo: /assets/img/companies/ICF.png
   current: true
   description:
     - Develop full-stack features for FEMADex, an application that consolidates disaster-relevant data ingest, storage, and reporting on one platform while replacing less-flexible legacy systems.
