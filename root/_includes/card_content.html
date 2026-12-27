@@ -1,41 +1,38 @@
-<article class="card {{ include.type }}_card{% if include.item.current %} is_current{% endif %}">
-    <div class="card_head">
+<article class="card info_card {{ include.type }}_card{% if include.item.current %} is_current{% endif %}">
+    <div class="card_band">
         {% if include.item.logo %}
         <img class="card_logo" src="{{ include.item.logo }}" alt="">
         {% elsif include.item.icon %}
         <span class="card_logo card_icon"><i class="{{ include.item.icon }}"></i></span>
         {% endif %}
-        <div class="card_info">
+        <div class="card_title">
             <h3>{{ include.item[include.title_key] }}</h3>
-            {% if include.type == 'edu' %}
-            <p class="card_sub">{{ include.item.degree }} · {{ include.item.gpa }}</p>
-            {% else %}
-            <p class="card_sub">{{ include.item[include.subtitle_key] }}</p>
-            {% endif %}
+            <p class="pills">
+                {% if include.item.current %}<span class="pill pill_coral">Current</span>{% endif %}
+                <span class="pill">{{ include.item.duration }}</span>
+            </p>
         </div>
-        <p class="card_meta">
-            {% if include.item.current %}<span class="badge">Current</span>{% endif %}
-            <span>{{ include.item.duration }}</span>
-            {% if include.item.location %}<span class="card_loc">{{ include.item.location }}</span>{% endif %}
-        </p>
     </div>
-    {% if include.item.description %}
-    <ul>
-        {% for desc in include.item.description %}
-        <li>{{ desc }}</li>
-        {% endfor %}
-    </ul>
-    {% endif %}
-    {% if include.item.minors %}
-    <p><strong>Minors:</strong> {{ include.item.minors | join: ", " }}</p>
-    {% endif %}
-    {% if include.item.coursework %}
-    <p><strong>Selected coursework:</strong> {{ include.item.coursework | join: ", " }}</p>
-    {% endif %}
-    {% if include.item.honors %}
-    <p><strong>Honors:</strong> {{ include.item.honors | join: ", " }}</p>
-    {% endif %}
-    {% if include.item.activities %}
-    <p><strong>Activities:</strong> {{ include.item.activities | join: ", " }}</p>
-    {% endif %}
+    <div class="card_body">
+        <dl class="details">
+            {% if include.type == 'edu' %}
+            <dt>Degree</dt><dd>{{ include.item.degree }}</dd>
+            <dt>GPA</dt><dd>{{ include.item.gpa }}</dd>
+            {% if include.item.minors %}<dt>Minors</dt><dd>{{ include.item.minors | join: ", " }}</dd>{% endif %}
+            {% if include.item.coursework %}<dt>Coursework</dt><dd>{{ include.item.coursework | join: ", " }}</dd>{% endif %}
+            {% if include.item.honors %}<dt>Honors</dt><dd>{{ include.item.honors | join: ", " }}</dd>{% endif %}
+            {% if include.item.activities %}<dt>Activities</dt><dd>{{ include.item.activities | join: ", " }}</dd>{% endif %}
+            {% else %}
+            <dt>Role</dt><dd>{{ include.item[include.subtitle_key] }}</dd>
+            {% if include.item.location %}<dt>Location</dt><dd>{{ include.item.location }}</dd>{% endif %}
+            {% endif %}
+        </dl>
+        {% if include.item.description %}
+        <ul>
+            {% for desc in include.item.description %}
+            <li>{{ desc }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
 </article>

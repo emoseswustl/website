@@ -1,13 +1,20 @@
-<article class="card project_card">
-    {% if project.image %}
-    <div class="project_thumb"><img src="{{ project.image }}" alt=""></div>
-    {% elsif project.icon %}
-    <div class="project_thumb project_icon {{ project.category }}"><i class="{{ project.icon }}"></i></div>
-    {% endif %}
-    <div class="project_body">
-        <p class="project_kind">{% if project.category == 'design' %}Design{% else %}Development{% endif %} · {{ project.date | date: "%b %Y" }}</p>
+<article class="card project_card {{ project.category }}">
+    <div class="project_banner">
         <h3>{{ project.name }}</h3>
+        {% if project.image %}
+        <img class="project_circle" src="{{ project.image }}" alt="">
+        {% elsif project.icon %}
+        <span class="project_circle project_icon"><i class="{{ project.icon }}"></i></span>
+        {% endif %}
+    </div>
+    <div class="project_caption">
         <p>{{ project.description }}</p>
+    </div>
+    <div class="project_foot">
+        <p class="pills">
+            <span class="pill">{% if project.category == 'design' %}Design{% else %}Development{% endif %}</span>
+            <span class="pill pill_quiet">{{ project.date | date: "%b %Y" }}</span>
+        </p>
         <p class="tags">{{ project.skills }}</p>
         <div class="project_links">
             {% if project.link %}<a class="btn btn_small btn_demo" href="{{ project.link }}"><i class="fa-solid fa-link"></i>Demo</a>{% endif %}

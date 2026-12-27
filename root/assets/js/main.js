@@ -28,4 +28,12 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         });
     });
+
+    // Floating back-to-top button
+    const toTop = document.querySelector('.to_top');
+    if (toTop) {
+        const update = function () { toTop.classList.toggle('show', window.scrollY > 600); };
+        window.addEventListener('scroll', update, { passive: true });
+        update();
+    }
 });
