@@ -91,7 +91,7 @@ strong, b { font-weight: 700; }
     display: inline-block; padding: 4px 14px; border-radius: 999px;
     background: var(--purple); color: #FFFFFF; font-weight: 700; font-size: .9rem;
 }
-.pill_coral { background: var(--coral); color: var(--black); }
+.pill_accent { background: var(--lilac); color: var(--black); }
 .pill_quiet { background: rgba(255, 255, 255, 0.12); }
 
 /* Navigation: frosted bar like the See STL header */
@@ -108,11 +108,13 @@ strong, b { font-weight: 700; }
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
 }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: var(--serif); font-weight: 700; font-size: 1.15rem; }
-.pfp { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; box-shadow: var(--shadow); }
+.pfp { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; box-shadow: var(--shadow); transition: width .25s ease, opacity .25s ease, margin .25s ease; }
+/* Home page: the header photo appears only once the big hero photo has scrolled out of view */
+.nav.hide_pfp .pfp { width: 0; opacity: 0; margin-right: -12px; }
 .nav_links { display: flex; align-items: center; gap: 4px; }
 .nav_links > a { text-decoration: none; padding: 10px 16px; border-radius: 999px; font-weight: 700; transition: background .2s ease; }
 .nav_links > a:hover { background: rgba(255, 255, 255, 0.14); }
-.nav_links > a[aria-current="page"] { color: var(--coral); background: rgba(19, 19, 22, 0.35); }
+.nav_links > a[aria-current="page"] { color: var(--lilac); background: rgba(19, 19, 22, 0.35); }
 .nav_social { display: flex; gap: 8px; margin-left: 10px; }
 .nav_social a {
     display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%;
@@ -215,7 +217,7 @@ strong, b { font-weight: 700; }
 }
 .is_current .card_band, .edu_card .card_band { background: var(--purple); }
 .card_band .pill { background: rgba(19, 19, 22, 0.3); }
-.card_band .pill_coral { background: var(--coral); }
+.card_band .pill_accent { background: var(--lilac); }
 .card_logo { width: 64px; height: 64px; border-radius: 50%; object-fit: contain; flex: none; background: #FFFFFF; box-shadow: var(--shadow); }
 .card_icon { display: grid; place-items: center; background: #FFFFFF; color: var(--purple); font-size: 1.6rem; }
 .card_title { flex: 1 1 220px; }
@@ -241,7 +243,7 @@ strong, b { font-weight: 700; }
     width: 19px; height: 19px; border-radius: 50%;
     background: var(--bg); border: 3px solid var(--lilac);
 }
-.timeline > li:first-child::before { background: var(--coral); border-color: var(--coral); }
+.timeline > li:first-child::before { background: var(--lilac); border-color: var(--lilac); box-shadow: 0 0 0 4px rgba(193, 175, 255, 0.25); }
 @media (max-width: 520px) {
     .timeline { padding-left: 20px; }
     .timeline > li::before { left: -28px; }
@@ -312,7 +314,7 @@ strong, b { font-weight: 700; }
     box-shadow: var(--shadow); transition: transform .2s ease;
 }
 .filter_btn:hover { transform: translateY(-2px); }
-.filter_btn[aria-pressed="true"] { background: var(--coral); color: var(--black); }
+.filter_btn[aria-pressed="true"] { background: var(--lilac); color: var(--black); }
 .not_found h1 { font-size: clamp(5rem, 14vw, 8rem); margin: 0; }
 .not_found .btn { margin-top: 24px; }
 

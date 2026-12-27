@@ -29,6 +29,16 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
+    // Home page: show only one photo of Ethan at a time
+    const heroPhoto = document.querySelector('.hero_photo');
+    if (heroPhoto && nav && 'IntersectionObserver' in window) {
+        nav.classList.add('hide_pfp');
+        const photoWatcher = new IntersectionObserver(function (entries) {
+            nav.classList.toggle('hide_pfp', entries[0].isIntersecting);
+        }, { rootMargin: '-72px 0px 0px 0px' });
+        photoWatcher.observe(heroPhoto);
+    }
+
     // Floating back-to-top button
     const toTop = document.querySelector('.to_top');
     if (toTop) {

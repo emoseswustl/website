@@ -4,7 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ethan Moses: {{ page.title }}</title>
-    <meta name="description" content="Ethan Moses is a software engineer at ICF who builds full-stack data tools with a focus on usability and human-computer interaction.">
+    {% assign desc = page.description | default: site.data.meta.description %}
+    <meta name="description" content="{{ desc }}">
+    <link rel="canonical" href="https://ethanmos.es{{ page.url }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ethan Moses">
+    <meta property="og:title" content="Ethan Moses: {{ page.title }}">
+    <meta property="og:description" content="{{ desc }}">
+    <meta property="og:url" content="https://ethanmos.es{{ page.url }}">
+    <meta property="og:image" content="https://ethanmos.es/assets/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Ethan Moses, software engineer at ICF, shown in a circular photo on a purple and blue background">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ethan Moses: {{ page.title }}">
+    <meta name="twitter:description" content="{{ desc }}">
+    <meta name="twitter:image" content="https://ethanmos.es/assets/img/og-image.png">
     <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +28,7 @@
     <script src="https://kit.fontawesome.com/a8c41c703f.js" crossorigin="anonymous"></script>
     <script src="/assets/js/main.js" defer></script>
 </head>
-<body>
+<body{% if page.url == "/" %} class="home"{% endif %}>
     <a class="skip" href="#main">Skip to content</a>
     {% include navbar.html %}
     <main id="main">
