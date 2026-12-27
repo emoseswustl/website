@@ -10,6 +10,9 @@ document.addEventListener('DOMContentLoaded', function () {
             icon.classList.toggle('fa-bars', !open);
             icon.classList.toggle('fa-xmark', open);
         });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && nav.classList.contains('open')) { menu.click(); menu.focus(); }
+        });
     }
 
     // Project filters

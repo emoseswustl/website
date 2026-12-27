@@ -10,9 +10,9 @@
         <p>{{ project.description }}</p>
         <p class="tags">{{ project.skills }}</p>
         <div class="project_links">
-            {% if project.link %}<a class="btn btn_small" href="{{ project.link }}"><i class="fa-solid fa-link"></i>Demo</a>{% endif %}
-            {% if project.figma %}<a class="btn btn_small" href="{{ project.figma }}"><i class="fa-brands fa-figma"></i>Figma</a>{% endif %}
-            {% if project.github %}<a class="btn btn_small" href="{{ project.github }}"><i class="fa-brands fa-github"></i>Code</a>{% endif %}
+            {% if project.link %}<a class="btn btn_small btn_demo" href="{{ project.link }}"><i class="fa-solid fa-link"></i>Demo</a>{% endif %}
+            {% if project.figma %}<a class="btn btn_small btn_figma" href="{{ project.figma }}"><i class="fa-brands fa-figma"></i>Figma</a>{% endif %}
+            {% if project.github %}<a class="btn btn_small btn_github" href="{{ project.github }}"><i class="fa-brands fa-github"></i>Code</a>{% endif %}
         </div>
     </div>
 </article>
